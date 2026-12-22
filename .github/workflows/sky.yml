@@ -1,8 +1,11 @@
 name: Sky of the day
 
+# Moved to Fleet (.fleet/pipeline.toml) on 2026-12-21. To roll back, restore these triggers:
+# on:
+#   schedule:
+#     - cron: "7 5 * * *"
+#   workflow_dispatch:
 on:
-  schedule:
-    - cron: "7 5 * * *"
   workflow_dispatch:
 
 permissions:
