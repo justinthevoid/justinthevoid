@@ -1,0 +1,29 @@
+# Run by Fleet (Justin's self-hosted CI). Moved from .github/workflows/sky.yml on 2026-12-21.
+version = 1
+
+# Redraws sky.svg every morning and pushes it.
+[[job]]
+name = "sky"
+runner = "linux"
+image = "docker.io/library/node:22.24.0-trixie"
+timeout = "10m"
+on = ["schedule:7 5 * * *"]
+github_token = { contents = "write" }
+
+[[job.step]]
+name = "Draw the sky"
+run = "node sky.mjs"
+
+[[job.step]]
+name = "Commit the new sky"
+run = """
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+git add sky.svg README.md
+if git diff --cached --quiet; then
+  echo "The sky is already up to date."
+  exit 0
+fi
+git commit -m "Sky of $(date -u +%F)"
+git push "https://x-access-token:$GITHUB_TOKEN@github.com/$FLEET_REPO" HEAD:main
+"""
