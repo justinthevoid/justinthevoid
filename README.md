@@ -1,4 +1,4 @@
-<a href="https://justinthevoid.com/?seed=8088"><img src="sky.svg" width="100%" alt="Today's sky over justinthevoid.com: Rosette, sky 8088"></a>
+<a href="https://justinthevoid.com/?seed=469"><img src="sky.svg" width="100%" alt="Today's sky over justinthevoid.com: Helix, sky 469"></a>
 
 I design and build software end to end: the idea, the interface and the code underneath it. The sky above is redrawn every morning, and the homepage draws the same sky in full if you click it.
 
