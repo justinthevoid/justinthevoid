@@ -1,6 +1,6 @@
-<a href="https://justinthevoid.com/?seed=2850"><img src="sky.svg" width="100%" alt="Today's sky over justinthevoid.com: Rosette, sky 2850"></a>
+<a href="https://justinthevoid.com"><img src="sky.svg" width="100%" alt="Today's sky: Rosette, sky 2850"></a>
 
-I design and build software end to end: the idea, the interface and the code underneath it. The sky above is redrawn every morning, and the homepage draws the same sky in full if you click it.
+I design and build software end to end: the idea, the interface and the code underneath it. The sky above is redrawn every morning.
 
 **Live work**
 
@@ -15,4 +15,4 @@ I design and build software end to end: the idea, the interface and the code und
 - [ShutterCoach](https://github.com/justinthevoid/ShutterCoach): an iPhone photography mentor that critiques the shot you took and teaches you the next one
 - [recipe](https://github.com/justinthevoid/recipe): convert Nikon picture controls (NP3) and Lightroom presets (XMP), in both directions
 
-[justinthevoid.com](https://justinthevoid.com) · [All work](https://justinthevoid.com/work/) · [Say hello](mailto:hello@justinthevoid.com)
+[justinthevoid.com](https://justinthevoid.com) · [Say hello](mailto:hello@justinthevoid.com)

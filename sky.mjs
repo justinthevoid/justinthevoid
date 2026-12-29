@@ -1,14 +1,13 @@
-// The sky of the day, for the top of the GitHub profile. It's the same sky the homepage draws for that seed: the
-// seed comes from the date, the palette is picked the way justinthevoid.com picks it, and the banner links to
-// justinthevoid.com/?seed=NNNN, where the same sky is drawn in full. GitHub shows images but runs no scripts, so
-// everything that moves is CSS inside the SVG.
+// The sky of the day, for the top of the GitHub profile. The seed comes from the date. The homepage drew the same
+// sky for a seed until December 2026, when justinthevoid.com became one page of working projects. This is where the
+// sky lives now. GitHub shows images but runs no scripts, so everything that moves is CSS inside the SVG.
 //
 //   node sky.mjs              today's sky (UTC)
 //   node sky.mjs 2026-10-02   the sky for a given day
 //   node sky.mjs seed=1234    a given seed
 import { readFileSync, writeFileSync } from "node:fs";
 
-// The homepage's palettes (apps/site/src/sky/home/seed.ts): name, gas colours, dust colours.
+// The old homepage's palettes (apps/site/src/sky/home/seed.ts at the tag portfolio-v2): name, gas colours, dust colours.
 const PALETTES = [
   ["Orion Nebula", [[255, 95, 150], [255, 170, 120], [90, 200, 230], [170, 120, 255]], [[255, 228, 236], [255, 110, 160], [100, 200, 230], [255, 180, 130]]],
   ["Carina", [[255, 165, 60], [255, 110, 50], [80, 160, 255], [250, 220, 160]], [[255, 238, 214], [255, 170, 70], [90, 170, 255], [255, 120, 60]]],
@@ -25,7 +24,7 @@ const PALETTES = [
   ["Aurora", [[60, 255, 160], [40, 200, 255], [190, 90, 255], [150, 255, 120]], [[226, 255, 240], [70, 255, 170], [60, 200, 255], [200, 110, 255]]],
 ];
 
-// The homepage's random stream (apps/site/src/sky/shared/shapes.ts), so a seed means the same palette here.
+// The old homepage's random stream (apps/site/src/sky/shared/shapes.ts at the same tag), so a seed means the same palette here.
 function rng(seed) {
   let a = seed >>> 0;
   return () => {
@@ -97,9 +96,8 @@ planet.ringDots = planet.ring
 const dot = (d, c) => `<circle cx="${f(d.x)}" cy="${f(d.y)}" r="${f(d.s)}" fill="${rgb(c ?? d.c)}" opacity="${Math.round(d.o * 100) / 100}"/>`;
 
 const sky = `SKY ${String(seed).padStart(4, "0")} · ${name.toUpperCase()}`;
-const href = `https://justinthevoid.com/?seed=${seed}`;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Today's sky over justinthevoid.com: ${name}, sky ${seed}">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Today's sky: ${name}, sky ${seed}">
 <title>${sky}</title>
 <defs>
   <clipPath id="frame"><rect width="${W}" height="${H}" rx="18"/></clipPath>
@@ -156,12 +154,11 @@ ${stars.map((s) => `    <circle${s.tw ? ` class="tw" style="--d:${f(s.tw.dur)}s;
 `;
 writeFileSync(new URL("./sky.svg", import.meta.url), svg);
 
-// Point the README's banner at the same sky on the homepage.
+// Name today's sky in the README's banner.
 const readmeUrl = new URL("./README.md", import.meta.url);
 try {
   const readme = readFileSync(readmeUrl, "utf8")
-    .replace(/https:\/\/justinthevoid\.com\/\?seed=\d+/g, href)
-    .replace(/alt="Today's sky[^"]*"/, `alt="Today's sky over justinthevoid.com: ${name}, sky ${seed}"`);
+    .replace(/alt="Today's sky[^"]*"/, `alt="Today's sky: ${name}, sky ${seed}"`);
   writeFileSync(readmeUrl, readme);
 } catch {}
 console.log(`${day}: ${sky} (${(svg.length / 1024).toFixed(1)} KB)`);
